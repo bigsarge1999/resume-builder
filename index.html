@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resume Builder</title>
+<style>
+:root{--bg:#07140d;--side:#0b1f14;--card:#102a1a;--line:#1f4a31;--g:#2f9e5b;--g2:#7be0a0;--am:#f2b134;--txt:#e8f3ec;--mut:#8fb09b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:linear-gradient(180deg,#0e2a1a,var(--side));border-right:1px solid var(--line);padding:16px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{font-weight:800;font-size:17px;color:var(--g2);letter-spacing:.5px;margin-bottom:10px}
+.brand small{display:block;color:var(--am);font-size:11px;font-weight:600;letter-spacing:1.5px}
+nav button{width:100%;text-align:left;background:none;border:0;color:var(--mut);padding:9px 12px;border-radius:8px;font:inherit;cursor:pointer}
+nav button.on{background:var(--g);color:#fff;font-weight:600}
+nav button:hover:not(.on){background:#14341f;color:var(--txt)}
+#sync{margin-top:auto;font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
+main{padding:20px;max-width:1000px;width:100%}
+h2{margin:0 0 14px;font-size:22px;color:var(--g2)}
+h4{margin:0 0 8px;color:var(--am);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--g);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:26px;color:var(--am)}
+.stat span{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 3px}
+input,textarea,select{width:100%;background:#09180f;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
+input[type=checkbox]{width:auto;margin-right:6px}
+input[type=color]{height:40px;padding:2px}
+textarea{min-height:90px;resize:vertical}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;margin:6px 6px 0 0}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.red{background:#7a2b2b}
+.btn.sm{padding:5px 9px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--line);background:#09180f;color:var(--txt);border-radius:20px;padding:4px 11px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.chip.miss{border-color:var(--am);color:var(--am)}
+.bar{height:10px;background:#09180f;border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--am))}
+.note{color:var(--mut);font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+.paper{background:#fff;color:#1a1a1a;padding:34px 38px;border-radius:6px;line-height:1.4;overflow-wrap:anywhere;font-family:Georgia,'Times New Roman',serif}
+.paper h1{margin:0;font-size:2.1em}
+.paper .sub{font-size:1.2em;color:#444}
+.paper .ct,.paper .seek{color:#444;font-size:.92em;margin-top:2px}
+.paper h3{font-size:.95em;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1.5px solid var(--ac);color:var(--ac);margin:14px 0 6px;padding-bottom:2px}
+.paper .hd{display:flex;justify-content:space-between;gap:8px;font-weight:bold}
+.paper .hd span:last-child{font-weight:normal;color:#555;white-space:nowrap}
+.paper ul{margin:3px 0 8px;padding-left:18px}
+.paper p{margin:3px 0}
+.paper.modern{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;border-top:8px solid var(--ac)}
+.paper.modern h1{color:var(--ac)}
+.paper.compact{font-family:Arial,Helvetica,sans-serif;padding:24px 28px;line-height:1.3}
+.paper.compact h3{margin:9px 0 4px}
+.paper.compact ul{margin:2px 0 5px}
+@media(max-width:820px){#app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:10px;align-items:center}.brand{margin:0 8px 0 0;white-space:nowrap}nav{display:flex;gap:4px}nav button{white-space:nowrap;width:auto}#sync{display:none}.r2{grid-template-columns:1fr}main{padding:14px}.paper{padding:20px}}
+@media print{body{background:#fff}aside,.noprint{display:none!important}#app{display:block}main{padding:0;max-width:none}.paper{padding:0;border-radius:0}}
+</style>
+</head>
+<body>
+<div id="app">
+<aside><div class="brand">RESUME BUILDER<small>BIG SARGE DASHBOARD</small></div><nav id="nav"></nav><div id="sync">Starting…</div></aside>
+<main id="panel"></main>
+</div>
+<script type="module">
+/* ============ FIREBASE CONFIG: paste your web app config here ============ */
+const FIREBASE_CONFIG = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "PASTE_PROJECT.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_PROJECT.appspot.com",
+  appId: "PASTE_APP_ID"
+};
+/* Firestore rule:  match /resumes/{uid} { allow read, write: if request.auth.uid == uid; }
+   Storage rule:    match /users/{uid}/{allPaths=**} { allow read, write: if request.auth.uid == uid; } */
+
+const KEY="bgt-resume-builder-v1";
+const FIELDS={
+custom:{n:"Other / Custom",t:"",s:"",k:[]},
+trucking:{n:"Trucking / Hotshot / CDL",t:"Truck Driver / Owner-Operator",s:"Safety-focused hotshot and commercial driver with a clean record, strong route planning and hands-on load securement. Reliable, self-managed and customer-minded.",k:["CDL","DOT compliance","ELD / HOS logging","Pre/post-trip inspections","Load securement","Route planning","Hotshot hauling","Customer service","Safety record","Time management"]},
+fleet:{n:"Fleet / Diesel Maintenance",t:"Fleet Maintenance Technician",s:"Hands-on fleet maintenance professional skilled in preventive maintenance, diagnostics and DOT-ready equipment. Keeps trucks and trailers safe, compliant and on the road.",k:["Preventive maintenance","Diesel diagnostics","DOT inspections","Brake systems","Hydraulics","Electrical troubleshooting","Parts inventory","Work orders","Welding","Maintenance records"]},
+golf:{n:"Golf Course / Recreation",t:"Golf Course Team Member (Pro Shop / Starter / Marshal)",s:"Friendly, dependable team member with customer service, cash handling and equipment know-how. Keeps the pro shop, range and course running smoothly and on pace.",k:["Customer service","Point of sale","Cash handling","Tee sheet scheduling","Cart fleet management","Pace-of-play","Club storage & repair","Driving range operations","Golf rules knowledge","Event support"]},
+vet:{n:"Veterinary / Animal Care",t:"Veterinary Support / Animal Care",s:"Compassionate, detail-oriented animal care professional with strong handling skills and clear client communication. Supports clinical teams and keeps records accurate.",k:["Animal handling","Client communication","Treatment support","Medical records","Biosecurity","Inventory control","Lab sample handling","Team leadership"]},
+mil:{n:"Military Veteran / Leadership",t:"Operations & Training Leader",s:"Retired military leader with deep experience in training, logistics and mission readiness. Calm under pressure, mission-focused and team-first.",k:["Leadership","Team training","Logistics","Risk management","Mission planning","Operational readiness","Mentoring","Discipline"]},
+inst:{n:"Instructor / Trainer",t:"Instructor / Trainer",s:"Experienced instructor who turns complex skills into clear, safe, practical training. Patient mentor focused on student results.",k:["Curriculum delivery","Classroom instruction","Behind-the-wheel training","Safety training","Skill assessment","Mentoring","Public speaking"]},
+it:{n:"Web / IT",t:"Web Developer",s:"Self-taught web developer building responsive, cloud-backed apps with HTML, JavaScript, GitHub Pages and Firebase. Practical problem solver.",k:["HTML / CSS","JavaScript","Firebase","GitHub Pages","Responsive design","Debugging","UI design","Project delivery"]},
+trades:{n:"Skilled Trades / Construction",t:"Skilled Tradesperson",s:"Skilled, safety-minded tradesperson comfortable with equipment, tools and blueprints. Produces quality work on schedule.",k:["Carpentry","Equipment operation","Blueprint reading","Site safety","Welding","Power tools","Estimating"]},
+retail:{n:"Retail / Hospitality",t:"Customer Service Associate",s:"Friendly, reliable team member with strong customer service, POS and inventory skills. Thrives in fast-paced, people-first environments.",k:["Customer service","POS systems","Cash handling","Inventory","Upselling","Opening / closing","Conflict resolution"]}
+};
+const TYPES=["Full-time","Part-time","Seasonal","Contract / Temporary","Full or part-time"];
+const AVAIL=["Weekends","Evenings","Early mornings","Holidays","Overnight","Flexible schedule"];
+const SEC={sum:"Summary",exp:"Experience",skills:"Skills",edu:"Education",certs:"Certifications & Awards"};
+const TABS=[["dash","Dashboard"],["target","Target Job"],["info","Contact & Summary"],["exp","Experience"],["skills","Skills & Certs"],["edu","Education"],["design","Design"],["prev","Preview & Export"],["docs","Documents"],["tools","Tools"],["admin","Admin"],["set","Settings & Sync"]];
+const bExp=()=>({on:true,role:"",org:"",dates:"",bullets:""});
+const bEdu=()=>({school:"",detail:"",dates:""});
+const newV=n=>({name:"Resume "+n,field:"custom",type:"Full-time",avail:[],start:"",reloc:"No",pay:"",showType:true,tpl:"classic",ac:"#2f9e5b",fs:11,order:["sum","exp","skills","edu","certs"],hide:{},p:{name:"",title:"",phone:"",email:"",loc:"",link:""},summary:"",skills:"",certs:"",exp:[bExp()],edu:[bEdu()]});
+const norm=v=>{const d=newV(1);const o=Object.assign(d,v);o.p=Object.assign(d.p,v.p||{});return o};
+
+const DEF_FOLDERS=[
+{id:"inbox",n:"00 Inbox - Need to Process",k:""},
+{id:"res",n:"01 Resumes",k:"resume,cv"},
+{id:"cov",n:"02 Cover Letters",k:"cover"},
+{id:"lic",n:"03 Licenses & Certifications",k:"cdl,license,licence,cert,medical card,dot,hazmat,twic,cpr,endorsement"},
+{id:"mil",n:"04 Military Records",k:"dd214,dd-214,dd 214,army,military,ncoer,oer,award,orders,veteran"},
+{id:"edu",n:"05 Education & Training",k:"transcript,diploma,degree,training,course,school,gpa"},
+{id:"ref",n:"06 References & Letters",k:"reference,recommendation,letter"},
+{id:"wrk",n:"07 Work Samples & Portfolio",k:"portfolio,sample,project,photo"},
+{id:"app",n:"08 Job Applications & Postings",k:"application,posting,job description,offer,interview"},
+{id:"id",n:"09 ID & Personal",k:"passport,id card,social,birth,insurance,w2,w-2,tax"},
+{id:"oth",n:"10 Other",k:""}];
+const PAT={date:"YYYY-MM-DD_Name",name:"Name only",folder:"##_YYYY-MM-DD_Name"};
+const fixDB=d=>{d=d||{};d.t=d.t||0;d.cur=d.cur||0;d.ver=(d.ver&&d.ver.length?d.ver:[newV(1)]).map(norm);if(d.cur>=d.ver.length)d.cur=0;d.docs=d.docs||[];d.log=d.log||[];
+  d.folders=d.folders&&d.folders.length?d.folders:JSON.parse(JSON.stringify(DEF_FOLDERS));
+  d.admin=Object.assign({auto:true,autoExp:true,pattern:"date",maxMB:25,types:[...TYPES],avail:[...AVAIL],fields:{}},d.admin||{});
+  Object.assign(FIELDS,d.admin.fields);return d};
+let DB=fixDB({});
+try{const s=localStorage.getItem(KEY);if(s)DB=fixDB(JSON.parse(s))}catch(e){}
+let V=()=>DB.ver[DB.cur];
+let tab="dash",fb=null,user=null,tm=null,kw="",kwRes=null,upFolder="auto",dq="",dfl="all",cl={co:"",mgr:"",pos:"",txt:""};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const root=p=>p.startsWith("admin.")?DB:V();
+const get=p=>p.split(".").reduce((o,k)=>o[k],root(p));
+const set=(p,v)=>{const a=p.split(".");const l=a.pop();a.reduce((o,k)=>o[k],root(p))[l]=v};
+const lines=t=>String(t||"").split("\n").map(x=>x.trim()).filter(Boolean);
+const list=t=>String(t||"").split(",").map(x=>x.trim()).filter(Boolean);
+const setSync=m=>{const e=$("#sync");if(e)e.textContent=m;window._sync=m};
+
+function persist(){DB.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}clearTimeout(tm);tm=setTimeout(push,1500)}
+async function push(){if(!fb||!user)return;try{await fb.fs.setDoc(fb.fs.doc(fb.db,"resumes",user.uid),{data:JSON.stringify(DB),t:DB.t});setSync("Cloud saved • "+user.email)}catch(e){setSync("Cloud save failed: "+e.message)}}
+async function pull(){try{const s=await fb.fs.getDoc(fb.fs.doc(fb.db,"resumes",user.uid));if(s.exists()&&s.data().t>DB.t){DB=fixDB(JSON.parse(s.data().data));try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}else await push()}catch(e){setSync("Cloud load failed: "+e.message)}}
+async function initFB(){
+  if(!FIREBASE_CONFIG.apiKey||FIREBASE_CONFIG.apiKey.startsWith("PASTE")){setSync("Local only — paste Firebase config to enable cloud sync");return}
+  try{
+    const B="https://www.gstatic.com/firebasejs/10.12.2/";
+    const [a,au,fs,st]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js"),import(B+"firebase-storage.js")]);
+    const app=a.initializeApp(FIREBASE_CONFIG);const auth=au.getAuth(app);const db=fs.getFirestore(app);
+    let stg=null;try{stg=st.getStorage(app)}catch(e){}
+    fb={auth,db,au,fs,st,stg};setSync("Signed out — sign in under Settings & Sync");
+    au.onAuthStateChanged(auth,async u=>{user=u;if(u){await pull();setSync("Cloud synced • "+u.email)}else setSync("Signed out — sign in under Settings & Sync");render()});
+  }catch(e){setSync("Cloud unavailable: "+e.message)}
+}
+
+/* ---------- documents & filing ---------- */
+const log=m=>{DB.log.unshift({t:Date.now(),m});DB.log=DB.log.slice(0,100)};
+const fold=id=>DB.folders.find(f=>f.id===id);
+const fn=id=>(fold(id)||fold("inbox")).n;
+const sz=b=>!b?"0 KB":b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+const idb=()=>new Promise((res,rej)=>{if(!window.indexedDB)return rej();const r=indexedDB.open("bgt-resume-files",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const idbDo=(mode,f)=>idb().then(d=>new Promise((res,rej)=>{const t=d.transaction("f",mode),q=f(t.objectStore("f"));t.oncomplete=()=>res(q&&q.result===undefined?true:q&&q.result);t.onerror=()=>rej(t.error)})).catch(()=>null);
+const fput=(id,b)=>idbDo("readwrite",s=>s.put(b,id));
+const fget=id=>idbDo("readonly",s=>s.get(id)).then(r=>r&&r!==true?r:null);
+const fdel=id=>idbDo("readwrite",s=>s.delete(id));
+const fclear=()=>idbDo("readwrite",s=>s.clear());
+function classify(name){const n=name.toLowerCase();let best="inbox",bs=0;DB.folders.forEach(f=>{const s=list(f.k).filter(k=>n.includes(k.toLowerCase())).length;if(s>bs){bs=s;best=f.id}});return best}
+function mkName(d){const m=d.orig.match(/(\.[A-Za-z0-9]{1,6})$/),ext=m?m[1].toLowerCase():"";const base=d.orig.replace(/\.[A-Za-z0-9]{1,6}$/,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")||"file";const code=(fn(d.folder).match(/^\d+/)||["00"])[0],P=DB.admin.pattern;const n=P==="name"?base:P==="folder"?code+"_"+d.date+"_"+base:d.date+"_"+base;let out=n+ext,i=2;while(DB.docs.some(x=>x.id!==d.id&&x.folder===d.folder&&x.name===out))out=n+"_v"+(i++)+ext;return out}
+async function upCloud(d,f){if(!fb||!user||!fb.stg)return;try{await fb.st.uploadBytes(fb.st.ref(fb.stg,`users/${user.uid}/files/${d.id}`),f,{contentType:d.type||"application/octet-stream"});d.cloud=true}catch(e){setSync("Upload failed: "+e.message)}}
+async function addFiles(files,force,src){const A=DB.admin;for(const f of files){if(f.size>A.maxMB*1048576){log(`Skipped "${f.name}" (over ${A.maxMB} MB)`);continue}
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const fid=force&&force!=="auto"&&fold(force)?force:(A.auto?classify(f.name):"inbox");
+  const d={id,orig:f.name,folder:fid,size:f.size,type:f.type,date:new Date().toISOString().slice(0,10),cloud:false,src:src||"upload"};
+  d.name=mkName(d);d.local=!!(await fput(id,f));DB.docs.push(d);await upCloud(d,f);log(`Filed "${d.name}" → ${fn(fid)}`)}
+  persist();render()}
+function moveDoc(id,fid){const d=DB.docs.find(x=>x.id===id);log(`Moved "${d.name}" → ${fn(fid)}`);d.folder=fid;if(DB.admin.pattern==="folder")d.name=mkName(d);persist();render()}
+async function openDoc(id){const d=DB.docs.find(x=>x.id===id),b=await fget(id);if(b){window.open(URL.createObjectURL(b),"_blank");return}if(d.cloud&&fb&&user){try{window.open(await fb.st.getDownloadURL(fb.st.ref(fb.stg,`users/${user.uid}/files/${id}`)),"_blank")}catch(e){alert("Could not open: "+e.message)}}else alert("This file is not stored on this device. Sign in to load it from the cloud.")}
+async function saveDoc(id){const d=DB.docs.find(x=>x.id===id),b=await fget(id);if(!b)return openDoc(id);const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=d.name;document.body.appendChild(a);a.click();a.remove()}
+async function rmDoc(d){await fdel(d.id);if(d.cloud&&fb&&user){try{await fb.st.deleteObject(fb.st.ref(fb.stg,`users/${user.uid}/files/${d.id}`))}catch(e){}}DB.docs=DB.docs.filter(x=>x.id!==d.id)}
+const csv=rows=>rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
+const csvDocs=()=>csv([["Folder","File name","Original name","Size (bytes)","Date","Cloud","Source"],...DB.docs.map(d=>[fn(d.folder),d.name,d.orig,d.size,d.date,d.cloud?"yes":"no",d.src])]);
+const csvVer=()=>csv([["Version","Field","Job type","Complete %","Jobs shown","Skills"],...DB.ver.map(v=>{const c=score(v);return[v.name,(FIELDS[v.field]||FIELDS.custom).n,v.type,Math.round(c[0]/c[1]*100),v.exp.filter(x=>x.on).length,list(v.skills).length]})]);
+function docList(){const q=dq.toLowerCase();let h="";DB.folders.forEach(f=>{if(dfl!=="all"&&dfl!==f.id)return;const L=DB.docs.filter(d=>d.folder===f.id&&(!q||(d.name+d.orig).toLowerCase().includes(q)));if(!L.length&&dfl==="all")return;
+  h+=`<div class="card"><h4>${esc(f.n)} (${L.length})</h4>${L.map(d=>`<div class="row"><span><b>${esc(d.name)}</b><br><span class="note">${sz(d.size)} • ${d.date}${d.cloud?" • ☁ cloud":""}${d.src==="export"?" • generated":""}</span></span><span><button class="btn sm" data-act="open:${d.id}">Open</button><button class="btn sm alt" data-act="save:${d.id}">Save</button><button class="btn sm alt" data-act="ren:${d.id}">Rename</button><select data-mv="${d.id}" style="width:auto;padding:4px">${DB.folders.map(x=>`<option value="${x.id}"${x.id===d.folder?" selected":""}>${esc(x.n)}</option>`).join("")}</select><button class="btn sm red" data-act="rm:${d.id}">Delete</button></span></div>`).join("")||'<p class="note">Empty</p>'}</div>`});
+  return h||'<p class="note">No documents yet. Tap “Add documents”.</p>'}
+
+/* ---------- field helpers ---------- */
+const fld=(p,l,ph)=>`<label>${l}<input data-b="${p}" value="${esc(get(p))}" placeholder="${esc(ph||"")}"></label>`;
+const area=(p,l,ph,h)=>`<label>${l}<textarea data-b="${p}" placeholder="${esc(ph||"")}" style="${h?"min-height:"+h+"px":""}">${esc(get(p))}</textarea></label>`;
+const opts=(arr,cur)=>arr.map(x=>`<option${x===cur?" selected":""}>${esc(x)}</option>`).join("");
+
+/* ---------- resume build ---------- */
+function seekLine(v){if(!v.showType)return"";const a=[`Seeking ${v.type.toLowerCase()} work`];if(v.avail.length)a.push("Available: "+v.avail.join(", "));if(v.start)a.push("Start: "+v.start);if(v.reloc==="Yes")a.push("Open to relocation / travel");return a.join(" • ")}
+function resumeHTML(w){
+  const v=V(),p=v.p;
+  const hd=(l,r)=>w?`<p><b>${l}</b>${r?" | "+r:""}</p>`:`<div class="hd"><span>${l}</span><span>${r}</span></div>`;
+  const ct=[p.loc,p.phone,p.email,p.link].filter(Boolean).map(esc).join(" &nbsp;•&nbsp; ");
+  let h=`<h1>${esc(p.name||"Your Name")}</h1>`+(p.title?`<div class="sub">${esc(p.title)}</div>`:"")+(ct?`<div class="ct">${ct}</div>`:"");
+  const sk=seekLine(v);if(sk)h+=`<div class="seek"><i>${esc(sk)}</i></div>`;
+  const secs={
+    sum:()=>v.summary.trim()?`<p>${esc(v.summary)}</p>`:"",
+    exp:()=>{const e=v.exp.filter(x=>x.on&&(x.role||x.org||x.bullets));return e.map(x=>hd(esc(x.role)+(x.org?" — "+esc(x.org):""),esc(x.dates))+(lines(x.bullets).length?"<ul>"+lines(x.bullets).map(b=>`<li>${esc(b)}</li>`).join("")+"</ul>":"")).join("")},
+    skills:()=>list(v.skills).length?`<p>${list(v.skills).map(esc).join(" • ")}</p>`:"",
+    edu:()=>v.edu.filter(x=>x.school||x.detail).map(x=>hd(esc(x.school)+(x.detail?" — "+esc(x.detail):""),esc(x.dates))).join(""),
+    certs:()=>lines(v.certs).length?"<ul>"+lines(v.certs).map(b=>`<li>${esc(b)}</li>`).join("")+"</ul>":""
+  };
+  v.order.forEach(k=>{if(v.hide[k])return;const b=secs[k]();if(b)h+=`<h3>${SEC[k]}</h3>`+b});
+  return h;
+}
+function resumeText(){const v=V(),p=v.p;let t=[p.name,p.title,[p.loc,p.phone,p.email,p.link].filter(Boolean).join(" | "),seekLine(v),""];
+  v.order.forEach(k=>{if(v.hide[k])return;t.push(SEC[k].toUpperCase());
+    if(k==="sum")t.push(v.summary);
+    if(k==="exp")v.exp.filter(x=>x.on&&(x.role||x.org)).forEach(x=>{t.push(x.role+(x.org?" — "+x.org:"")+(x.dates?" ("+x.dates+")":""));lines(x.bullets).forEach(b=>t.push("  - "+b))});
+    if(k==="skills")t.push(list(v.skills).join(", "));
+    if(k==="edu")v.edu.filter(x=>x.school||x.detail).forEach(x=>t.push(x.school+(x.detail?" — "+x.detail:"")+(x.dates?" ("+x.dates+")":"")));
+    if(k==="certs")lines(v.certs).forEach(b=>t.push("  - "+b));t.push("")});
+  return t.join("\n")}
+function dl(name,mime,txt,af){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();if(af&&DB.admin.autoExp)addFiles([new File([txt],name,{type:mime})],af,"export")}
+const fname=()=>(V().p.name||"resume").replace(/[^\w]+/g,"_");
+function paper(){const v=V();return `<div class="paper ${v.tpl}" id="paper" style="--ac:${v.ac};font-size:${v.fs}pt">${resumeHTML()}</div>`}
+
+/* ---------- tabs ---------- */
+function score(v){const p=v.p;const c=[p.name,p.title,p.phone,p.email,p.loc,v.summary.split(/\s+/).filter(Boolean).length>=20,v.exp.some(x=>x.on&&lines(x.bullets).length>=2),list(v.skills).length>=6,v.edu.some(x=>x.school)];return[c.filter(Boolean).length,c.length,["Name","Target title","Phone","Email","City / State","Summary (20+ words)","A job with 2+ bullets","6+ skills","Education"].filter((_,i)=>!c[i])]}
+const T={
+dash(){const v=V(),[n,m,miss]=score(v),pc=Math.round(n/m*100);
+  const words=resumeText().split(/\s+/).filter(Boolean).length;
+  return `<h2>Dashboard</h2><div class="grid">
+  <div class="stat"><b>${pc}%</b><span>Complete</span></div>
+  <div class="stat"><b>${v.exp.filter(x=>x.on).length}</b><span>Jobs shown</span></div>
+  <div class="stat"><b>${list(v.skills).length}</b><span>Skills</span></div>
+  <div class="stat"><b>${words}</b><span>Words (~${Math.max(1,Math.ceil(words/500))} pg)</span></div>
+  <div class="stat"><b>${DB.docs.length}</b><span>Docs filed</span></div></div>
+  <div class="card"><h4>Active version: ${esc(v.name)}</h4><div class="note">${esc(FIELDS[v.field].n)} • ${esc(v.type)}</div><div class="bar"><i style="width:${pc}%"></i></div>
+  ${miss.length?`<p class="note">Still needed: ${miss.join(", ")}</p>`:`<p class="note">Everything essential is filled in. Check the Preview.</p>`}</div>
+  <div class="card"><h4>Resume versions</h4>${DB.ver.map((x,i)=>`<div class="row"><span>${i===DB.cur?"▶ ":""}<b>${esc(x.name)}</b> <span class="note">${esc(FIELDS[x.field].n)} • ${esc(x.type)}</span></span><span><button class="btn sm${i===DB.cur?"":" alt"}" data-act="sw:${i}">Open</button><button class="btn sm red" data-act="delv:${i}">Delete</button></span></div>`).join("")}
+  <button class="btn" data-act="newv">+ New blank version</button><button class="btn alt" data-act="dupv">Duplicate current</button>
+  <p class="note">Make one version per field of work or job type (example: Golf Part-time, Fleet Full-time), then tailor each.</p></div>`},
+target(){const v=V();
+  return `<h2>Target Job</h2><div class="card"><h4>Version & field</h4>${fld("name","Version name")}
+  <div class="r2"><label>Field of work<select data-b="field">${Object.keys(FIELDS).map(k=>`<option value="${k}"${k===v.field?" selected":""}>${esc(FIELDS[k].n)}</option>`).join("")}</select></label>
+  <label>Job type<select data-b="type">${opts(DB.admin.types,v.type)}</select></label></div>
+  <button class="btn" data-act="preset">Apply field preset (title, summary, skills)</button><div class="note">Fills the title, a starter summary (only if empty) and adds suggested skills. You can edit everything.</div></div>
+  <div class="card"><h4>Availability</h4><div class="chips">${DB.admin.avail.map(a=>`<span class="chip${v.avail.includes(a)?" on":""}" data-act="av:${a}">${a}</span>`).join("")}</div>
+  <div class="r2">${fld("start","Available to start","Immediately / 2 weeks")}<label>Open to relocation / travel<select data-b="reloc">${opts(["No","Yes"],v.reloc)}</select></label></div>
+  ${fld("pay","Desired pay (private note, never printed)")}
+  <label><input type="checkbox" data-b="showType"${v.showType?" checked":""}>Show “Seeking / Available” line on the resume</label></div>`},
+info(){return `<h2>Contact & Summary</h2><div class="card">${fld("p.name","Full name")}${fld("p.title","Target job title")}<div class="r2">${fld("p.phone","Phone")}${fld("p.email","Email")}</div><div class="r2">${fld("p.loc","City, State")}${fld("p.link","Website / LinkedIn (optional)")}</div></div><div class="card">${area("summary","Professional summary (2–3 sentences)","Who you are and what you bring",110)}</div>`},
+exp(){const v=V();return `<h2>Experience</h2>${v.exp.map((x,i)=>`<div class="card"><label><input type="checkbox" data-b="exp.${i}.on"${x.on?" checked":""}>Include in this version</label>${fld(`exp.${i}.role`,"Job title")}<div class="r2">${fld(`exp.${i}.org`,"Company")}${fld(`exp.${i}.dates`,"Dates","2019 – Present")}</div>${area(`exp.${i}.bullets`,"Bullets (one per line — start with an action verb, add numbers)","Delivered 200+ loads with zero claims",120)}
+  <button class="btn sm alt" data-act="mv:exp:${i}:-1">▲ Up</button><button class="btn sm alt" data-act="mv:exp:${i}:1">▼ Down</button><button class="btn sm red" data-act="del:exp:${i}">Remove</button></div>`).join("")}<button class="btn" data-act="add:exp">+ Add job</button>`},
+skills(){const v=V(),cur=list(v.skills).map(x=>x.toLowerCase()),k=FIELDS[v.field].k;
+  return `<h2>Skills & Certs</h2><div class="card">${area("skills","Skills (comma separated)","Customer service, cash handling, ...",100)}
+  ${k.length?`<h4 style="margin-top:12px">Suggested for ${esc(FIELDS[v.field].n)} — tap to add</h4><div class="chips">${k.map(s=>`<span class="chip${cur.includes(s.toLowerCase())?" on":""}" data-act="sk:${esc(s)}">${esc(s)}</span>`).join("")}</div>`:`<p class="note">Pick a field under Target Job for suggested skills.</p>`}</div>
+  <div class="card">${area("certs","Certifications, licenses & awards (one per line)","CDL Class A\nCPR / First Aid\nHonorable retirement, U.S. Army",120)}</div>`},
+edu(){const v=V();return `<h2>Education</h2>${v.edu.map((x,i)=>`<div class="card">${fld(`edu.${i}.school`,"School / program")}<div class="r2">${fld(`edu.${i}.detail`,"Degree / detail")}${fld(`edu.${i}.dates`,"Dates")}</div><button class="btn sm red" data-act="del:edu:${i}">Remove</button></div>`).join("")}<button class="btn" data-act="add:edu">+ Add school</button>`},
+design(){const v=V();return `<h2>Design</h2><div class="card"><div class="r2"><label>Template<select data-b="tpl">${["classic","modern","compact"].map(t=>`<option${t===v.tpl?" selected":""}>${t}</option>`).join("")}</select></label><label>Accent color<input type="color" data-b="ac" value="${v.ac}"></label></div>
+  <label>Font size: ${v.fs} pt<input type="range" min="9" max="13" step="0.5" data-b="fs" data-r="1" value="${v.fs}"></label></div>
+  <div class="card"><h4>Sections — order & visibility</h4>${v.order.map((k,i)=>`<div class="row"><label style="margin:0"><input type="checkbox" data-b="hide.${k}" data-inv="1"${v.hide[k]?"":" checked"}>${SEC[k]}</label><span><button class="btn sm alt" data-act="mv:order:${i}:-1">▲</button><button class="btn sm alt" data-act="mv:order:${i}:1">▼</button></span></div>`).join("")}</div>`},
+prev(){return `<h2>Preview & Export</h2><div class="noprint"><button class="btn" data-act="print">Print / Save PDF</button><button class="btn alt" data-act="word">Download Word (.doc)</button><button class="btn alt" data-act="txt">Download Text</button></div><br>${paper()}`},
+tools(){return `<h2>Tools</h2><div class="card"><h4>Job posting keyword check</h4><textarea id="kwin" placeholder="Paste a job posting here…">${esc(kw)}</textarea><button class="btn" data-act="kw">Check my resume</button>
+  ${kwRes?`<p class="note">${kwRes.hit} of ${kwRes.all.length} top keywords found. Amber = missing, add the true ones to your skills or bullets.</p><div class="chips">${kwRes.all.map(w=>`<span class="chip${w[1]?" on":" miss"}">${esc(w[0])}</span>`).join("")}</div>`:""}</div>
+  <div class="card"><h4>Cover letter</h4><div class="r2"><label>Company<input id="clco" value="${esc(cl.co)}"></label><label>Hiring manager<input id="clmg" value="${esc(cl.mgr)}"></label></div><label>Position<input id="clpo" value="${esc(cl.pos)}" placeholder="${esc(V().p.title)}"></label>
+  <button class="btn" data-act="cl">Build letter</button><button class="btn alt" data-act="clcopy">Copy</button><button class="btn alt" data-act="cldl">Download</button><textarea id="cltx" style="min-height:260px;margin-top:8px">${esc(cl.txt)}</textarea></div>`},
+docs(){const A=DB.admin;return `<h2>Documents</h2><div class="card" id="drop"><h4>Add any document</h4>
+  <label>File into<select id="upf"><option value="auto"${upFolder==="auto"?" selected":""}>Auto-sort by name &amp; rules</option>${DB.folders.map(f=>`<option value="${f.id}"${f.id===upFolder?" selected":""}>${esc(f.n)}</option>`).join("")}</select></label>
+  <button class="btn" data-act="pick">+ Add documents</button><button class="btn alt" data-act="cam">📷 Scan / take photo</button>
+  <input type="file" id="fin" multiple hidden><input type="file" id="cam" accept="image/*" capture="environment" hidden>
+  <p class="note">Any file type: PDF, Word, photos, scans. You can also drag files onto this box. Files are renamed <b>${esc(PAT[A.pattern])}</b> and filed in the folders below. ${fb&&user?"A copy is also saved to your cloud.":"Saved on this device"+(fb?"; sign in to back up to the cloud.":".")}</p></div>
+  <div class="card"><input id="dq" placeholder="Search documents…" value="${esc(dq)}"><div class="chips"><span class="chip${dfl==="all"?" on":""}" data-act="dfl:all">All</span>${DB.folders.map(f=>`<span class="chip${dfl===f.id?" on":""}" data-act="dfl:${f.id}">${esc(f.n)}</span>`).join("")}</div></div><div id="dlist">${docList()}</div>`},
+admin(){const A=DB.admin,tot=DB.docs.reduce((s,d)=>s+d.size,0);
+  return `<h2>Admin</h2><div class="grid"><div class="stat"><b>${DB.docs.length}</b><span>Documents</span></div><div class="stat"><b>${sz(tot)}</b><span>Total size</span></div><div class="stat"><b>${DB.docs.filter(d=>d.cloud).length}</b><span>In cloud</span></div><div class="stat"><b>${DB.ver.length}</b><span>Resume versions</span></div></div>
+  <div class="card"><h4>Filing rules</h4><label><input type="checkbox" data-b="admin.auto"${A.auto?" checked":""}>Auto-sort uploads by file-name keywords (off = everything goes to Inbox)</label><label><input type="checkbox" data-b="admin.autoExp"${A.autoExp?" checked":""}>Auto-file every export (resume Word/Text, cover letter) into the library</label>
+  <div class="r2"><label>Naming rule<select data-b="admin.pattern">${Object.keys(PAT).map(k=>`<option value="${k}"${k===A.pattern?" selected":""}>${esc(PAT[k])}</option>`).join("")}</select></label><label>Max file size (MB)<input type="number" min="1" max="100" data-b="admin.maxMB" data-r="1" value="${A.maxMB}"></label></div>
+  <button class="btn alt" data-act="resort">Re-sort Inbox</button><button class="btn alt" data-act="renall">Re-apply naming</button><button class="btn alt" data-act="dupes">Find duplicates</button><button class="btn alt" data-act="cloudup">Upload local files to cloud</button></div>
+  <div class="card"><h4>Folder structure</h4><p class="note">Keywords (comma separated) decide where Auto-sort files a document. Inbox is the catch-all and can’t be deleted.</p>${DB.folders.map((f,i)=>`<div class="row" style="align-items:flex-end"><label style="flex:2;min-width:160px">Folder<input data-fn="${f.id}" value="${esc(f.n)}"></label><label style="flex:3;min-width:180px">Keywords<input data-fk="${f.id}" value="${esc(f.k)}"></label><span><button class="btn sm alt" data-act="mvf:${i}:-1">▲</button><button class="btn sm alt" data-act="mvf:${i}:1">▼</button>${f.id==="inbox"?"":`<button class="btn sm red" data-act="delf:${f.id}">✕</button>`}</span></div>`).join("")}<button class="btn" data-act="addf">+ Add folder</button></div>
+  <div class="card"><h4>Dropdown lists</h4><label>Job types (comma separated)<input data-ls="types" value="${esc(A.types.join(", "))}"></label><label>Availability options<input data-ls="avail" value="${esc(A.avail.join(", "))}"></label></div>
+  <div class="card"><h4>Fields of work</h4>${Object.keys(A.fields).map(k=>`<div class="row"><span><b>${esc(A.fields[k].n)}</b> <span class="note">${esc(A.fields[k].t)}</span></span><button class="btn sm red" data-act="delcf:${k}">Remove</button></div>`).join("")||'<p class="note">No custom fields yet. The built-in fields stay available.</p>'}
+  <div class="r2"><label>Field name<input id="cfn"></label><label>Target title<input id="cft"></label></div><label>Starter summary<textarea id="cfs" style="min-height:60px"></textarea></label><label>Suggested skills (comma separated)<input id="cfk"></label><button class="btn" data-act="addcf">+ Add field of work</button></div>
+  <div class="card"><h4>Reports</h4>${DB.folders.map(f=>{const L=DB.docs.filter(d=>d.folder===f.id);return`<div class="row"><span>${esc(f.n)}</span><span class="note">${L.length} files • ${sz(L.reduce((s,d)=>s+d.size,0))}</span></div>`}).join("")}<button class="btn alt" data-act="csvdocs">Document index (CSV)</button><button class="btn alt" data-act="csvver">Resume versions (CSV)</button></div>
+  <div class="card"><h4>Activity log</h4>${DB.log.slice(0,30).map(l=>`<div class="row"><span>${esc(l.m)}</span><span class="note">${new Date(l.t).toLocaleString()}</span></div>`).join("")||'<p class="note">Nothing yet.</p>'}<button class="btn alt" data-act="clrlog">Clear log</button><button class="btn red" data-act="rmall">Delete ALL documents</button></div>`},
+set(){const cfg=fb?"":`<p class="note" style="color:var(--am)">Cloud sync is off. Paste your Firebase web config at the top of the script in index.html, enable Google sign-in and Firestore, then reload.</p>`;
+  return `<h2>Settings & Sync</h2><div class="card"><h4>Cloud (Firebase)</h4>${cfg}<p class="note">${esc(window._sync||"")}</p>
+  ${fb?(user?`<button class="btn alt" data-act="out">Sign out (${esc(user.email)})</button><button class="btn" data-act="pushnow">Sync now</button>`:`<button class="btn" data-act="in">Sign in with Google</button>`):""}</div>
+  <div class="card"><h4>Backup</h4><textarea id="bk" placeholder="Export shows all versions here. Paste a backup and tap Import to restore."></textarea><button class="btn" data-act="exp">Export</button><button class="btn alt" data-act="imp">Import</button><button class="btn alt" data-act="dljson">Download .json</button><button class="btn red" data-act="clr">Clear everything</button></div>`}
+};
+
+function render(){
+  $("#nav").innerHTML=TABS.map(t=>`<button data-act="tab:${t[0]}" class="${t[0]===tab?"on":""}">${t[1]}</button>`).join("");
+  $("#panel").innerHTML=T[tab]();
+  if(window._sync)$("#sync").textContent=window._sync;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("input",e=>{
+  const t=e.target;if(t.id==="kwin"){kw=t.value;return}
+  if(t.id==="upf"){upFolder=t.value;return}
+  if(t.id==="dq"){dq=t.value;$("#dlist").innerHTML=docList();return}
+  if(t.dataset.mv){moveDoc(t.dataset.mv,t.value);return}
+  if(t.dataset.fn){const f=fold(t.dataset.fn);if(f){f.n=t.value;persist()}return}
+  if(t.dataset.fk){const f=fold(t.dataset.fk);if(f){f.k=t.value;persist()}return}
+  if(t.dataset.ls){DB.admin[t.dataset.ls]=list(t.value);persist();return}
+  if(t.id==="clco")cl.co=t.value;if(t.id==="clmg")cl.mgr=t.value;if(t.id==="clpo")cl.pos=t.value;if(t.id==="cltx")cl.txt=t.value;
+  const b=t.dataset.b;if(!b)return;
+  let val=t.type==="checkbox"?(t.dataset.inv?!t.checked:t.checked):t.value;
+  if(t.dataset.r)val=parseFloat(val);
+  set(b,val);persist();
+  if(b==="field"||b==="fs"||b==="tpl"){if(b==="fs")t.parentElement.firstChild.textContent="Font size: "+val+" pt";if(b==="field")render()}
+});
+document.addEventListener("click",async e=>{
+  const el=e.target.closest("[data-act]");if(!el)return;
+  const a=el.dataset.act.split(":"),v=V();
+  switch(a[0]){
+  case"tab":tab=a[1];break;
+  case"sw":DB.cur=+a[1];persist();break;
+  case"newv":DB.ver.push(newV(DB.ver.length+1));DB.cur=DB.ver.length-1;persist();break;
+  case"dupv":{const c=JSON.parse(JSON.stringify(v));c.name+=" copy";DB.ver.push(c);DB.cur=DB.ver.length-1;persist();break}
+  case"delv":if(DB.ver.length<2){alert("Keep at least one version.");return}if(el.dataset.c){DB.ver.splice(+a[1],1);DB.cur=0;persist()}else{el.dataset.c=1;el.textContent="Confirm?";return}break;
+  case"preset":{const P=FIELDS[v.field];if(P.t)v.p.title=P.t;if(!v.summary.trim())v.summary=P.s;const cur=list(v.skills);P.k.forEach(s=>{if(!cur.map(x=>x.toLowerCase()).includes(s.toLowerCase()))cur.push(s)});v.skills=cur.join(", ");persist();break}
+  case"av":v.avail=v.avail.includes(a[1])?v.avail.filter(x=>x!==a[1]):[...v.avail,a[1]];persist();break;
+  case"sk":{const s=el.dataset.act.slice(3);let c=list(v.skills);const i=c.findIndex(x=>x.toLowerCase()===s.toLowerCase());if(i>=0)c.splice(i,1);else c.push(s);v.skills=c.join(", ");persist();break}
+  case"add":v[a[1]].push(a[1]==="exp"?bExp():bEdu());persist();break;
+  case"del":v[a[1]].splice(+a[2],1);if(!v[a[1]].length)v[a[1]].push(a[1]==="exp"?bExp():bEdu());persist();break;
+  case"mv":{const arr=v[a[1]],i=+a[2],j=i+ +a[3];if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];persist();break}
+  case"pick":$("#fin").click();return;
+  case"cam":$("#cam").click();return;
+  case"dfl":dfl=a[1];break;
+  case"open":openDoc(a[1]);return;
+  case"save":saveDoc(a[1]);return;
+  case"ren":{const d=DB.docs.find(x=>x.id===a[1]);const n=prompt("Rename file",d.name);if(n&&n.trim()){log(`Renamed "${d.name}" → "${n.trim()}"`);d.name=n.trim();persist()}break}
+  case"rm":{const d=DB.docs.find(x=>x.id===a[1]);if(!confirm('Delete "'+d.name+'"?'))return;await rmDoc(d);log(`Deleted "${d.name}"`);persist();break}
+  case"addf":{const n=prompt("New folder name (example: 11 Certificates)");if(!n||!n.trim())return;DB.folders.push({id:"f"+Date.now().toString(36),n:n.trim(),k:""});log("Folder added: "+n.trim());persist();break}
+  case"delf":{const f=fold(a[1]);if(!confirm('Delete folder "'+f.n+'"? Its files move to Inbox.'))return;DB.docs.forEach(d=>{if(d.folder===f.id)d.folder="inbox"});DB.folders=DB.folders.filter(x=>x.id!==f.id);if(dfl===f.id)dfl="all";if(upFolder===f.id)upFolder="auto";log("Folder deleted: "+f.n);persist();break}
+  case"mvf":{const i=+a[1],j=i+ +a[2],F=DB.folders;if(j<0||j>=F.length)return;[F[i],F[j]]=[F[j],F[i]];persist();break}
+  case"resort":{let n=0;DB.docs.filter(d=>d.folder==="inbox").forEach(d=>{const f=classify(d.orig);if(f!=="inbox"){d.folder=f;d.name=mkName(d);n++}});log("Re-sorted Inbox: "+n+" moved");persist();break}
+  case"renall":DB.docs.forEach(d=>{d.name=mkName(d)});log("Re-applied naming rule to all files");persist();break;
+  case"dupes":{const m={};DB.docs.forEach(d=>{const k=d.orig+"|"+d.size;(m[k]=m[k]||[]).push(d)});const g=Object.values(m).filter(x=>x.length>1);alert(g.length?g.map(x=>x.map(d=>fn(d.folder)+" / "+d.name).join("\n  =  ")).join("\n\n"):"No duplicates found.");return}
+  case"cloudup":{let n=0;for(const d of DB.docs){if(d.cloud)continue;const b=await fget(d.id);if(b){await upCloud(d,b);if(d.cloud)n++}}log("Uploaded "+n+" files to cloud");persist();break}
+  case"csvdocs":dl("document_index.csv","text/csv",csvDocs());return;
+  case"csvver":dl("resume_versions_report.csv","text/csv",csvVer());return;
+  case"addcf":{const n=$("#cfn").value.trim();if(!n)return;const k="c_"+n.toLowerCase().replace(/[^a-z0-9]+/g,"");FIELDS[k]=DB.admin.fields[k]={n,t:$("#cft").value.trim(),s:$("#cfs").value.trim(),k:list($("#cfk").value)};log("Field of work added: "+n);persist();break}
+  case"delcf":delete DB.admin.fields[a[1]];delete FIELDS[a[1]];DB.ver.forEach(v=>{if(v.field===a[1])v.field="custom"});persist();break;
+  case"clrlog":DB.log=[];persist();break;
+  case"rmall":{if(!confirm("Delete ALL filed documents?"))return;for(const d of [...DB.docs])await rmDoc(d);log("All documents deleted");persist();break}
+  case"print":window.print();return;
+  case"word":dl(fname()+".doc","application/msword",'<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial;font-size:11pt}h1{font-size:22pt;margin:0}h3{border-bottom:1px solid #333;font-size:10pt;text-transform:uppercase;margin:12pt 0 4pt}ul{margin:2pt 0}p{margin:2pt 0}</style></head><body>'+resumeHTML(true)+"</body></html>","res");return;
+  case"txt":dl(fname()+".txt","text/plain",resumeText(),"res");return;
+  case"kw":{kw=$("#kwin").value;const STOP=new Set("this that with from have will your their they them been were what when where which about into more than also must able work team role years year experience including required preferred ability skills strong knowledge looking join company position candidate".split(" "));const f={};(kw.toLowerCase().match(/[a-z][a-z+#\/.-]{3,}/g)||[]).forEach(w=>{if(!STOP.has(w))f[w]=(f[w]||0)+1});const top=Object.entries(f).sort((x,y)=>y[1]-x[1]).slice(0,24).map(x=>x[0]);const rt=resumeText().toLowerCase();const all=top.map(w=>[w,rt.includes(w)]);kwRes={all,hit:all.filter(x=>x[1]).length};break}
+  case"cl":{cl.co=$("#clco").value;cl.mgr=$("#clmg").value;cl.pos=$("#clpo").value;const p=v.p,pos=cl.pos||p.title||"open";const bl=v.exp.filter(x=>x.on).flatMap(x=>lines(x.bullets)).slice(0,3);const av=v.avail.length?" I am available "+v.avail.join(", ").toLowerCase()+".":"";
+    cl.txt=`Dear ${cl.mgr||"Hiring Manager"},\n\nI am writing to apply for the ${pos} position${cl.co?" at "+cl.co:""}. ${v.summary}\n\n${bl.length?"Highlights of my background:\n"+bl.map(b=>"• "+b).join("\n")+"\n\n":""}I am seeking ${v.type.toLowerCase()} work.${av}${v.start?" I can start "+v.start+".":""} I would welcome the chance to talk about how I can contribute to your team.\n\nSincerely,\n${p.name}\n${[p.phone,p.email].filter(Boolean).join(" | ")}`;break}
+  case"clcopy":try{await navigator.clipboard.writeText($("#cltx").value)}catch(x){}return;
+  case"cldl":dl("cover_letter.txt","text/plain",$("#cltx").value,"cov");return;
+  case"in":try{await fb.au.signInWithPopup(fb.auth,new fb.au.GoogleAuthProvider())}catch(x){setSync("Sign-in failed: "+x.message);render()}return;
+  case"out":await fb.au.signOut(fb.auth);return;
+  case"pushnow":await push();render();return;
+  case"exp":$("#bk").value=JSON.stringify(DB);return;
+  case"dljson":dl("resume_backup.json","application/json",JSON.stringify(DB));return;
+  case"imp":try{DB=fixDB(JSON.parse($("#bk").value));DB.cur=0;persist()}catch(x){$("#bk").value="Could not read that backup.";return}break;
+  case"clr":if(el.dataset.c){DB=fixDB({});fclear();persist()}else{el.dataset.c=1;el.textContent="Tap again to erase all";return}break;
+  }
+  render();
+});
+document.addEventListener("change",async e=>{const t=e.target;if(t.id==="fin"||t.id==="cam"){const fs=[...t.files];t.value="";if(fs.length)await addFiles(fs,upFolder)}});
+document.addEventListener("dragover",e=>{if(e.target.closest&&e.target.closest("#drop"))e.preventDefault()});
+document.addEventListener("drop",e=>{if(e.target.closest&&e.target.closest("#drop")){e.preventDefault();addFiles([...e.dataTransfer.files],upFolder)}});
+render();initFB();
+</script>
+</body>
+</html>
